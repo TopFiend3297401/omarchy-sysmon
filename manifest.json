@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "jamie.sysmon",
+  "name": "System monitor",
+  "version": "1.0.0",
+  "author": "Jamie Dean",
+  "license": "MIT",
+  "description": "CPU, RAM, disk and network throughput in the Omarchy bar. Reads /proc directly — no polling subprocesses.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "SysMon.qml" },
+  "barWidget": {
+    "displayName": "System monitor",
+    "description": "CPU | RAM | disk | network up and down",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "showCpu": true, "showRam": true, "showDisk": true, "showNet": true,
+      "ramAsBytes": true, "diskPath": "/", "warnPercent": 75, "urgentPercent": 90
+    },
+    "schema": [
+      { "key": "showCpu",  "type": "boolean", "label": "Show CPU",     "defaultValue": true },
+      { "key": "showRam",  "type": "boolean", "label": "Show RAM",     "defaultValue": true },
+      { "key": "showDisk", "type": "boolean", "label": "Show disk",    "defaultValue": true },
+      { "key": "showNet",  "type": "boolean", "label": "Show network", "defaultValue": true },
+      { "key": "ramAsBytes", "type": "boolean", "label": "RAM in GB rather than %", "defaultValue": true },
+      { "key": "diskPath", "type": "string",  "label": "Filesystem to watch", "defaultValue": "/" },
+      { "key": "warnPercent",   "type": "number", "label": "Amber above %", "min": 1, "max": 100, "defaultValue": 75 },
+      { "key": "urgentPercent", "type": "number", "label": "Red above %",   "min": 1, "max": 100, "defaultValue": 90 }
+    ]
+  }
+}
